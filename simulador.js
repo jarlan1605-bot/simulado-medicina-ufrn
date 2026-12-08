@@ -7,9 +7,15 @@ const sb = createClient(
 
 const $ = (s) => document.querySelector(s);
 const AREAS = ['ac_linguagens', 'ac_humanas', 'ac_natureza', 'ac_matematica'];
+const NOTAS = ['nota_linguagens', 'nota_humanas', 'nota_natureza', 'nota_matematica', 'nota_redacao'];
+const PESO = { linguagens: 1.5, humanas: 1.5, natureza: 3, matematica: 1, redacao: 1.5 };
+const num = (v) => (v === '' || v == null ? null : Number(v));
+const pond = (r) => AREAS.reduce((s, a) => s + (num(r[a]) || 0) * PESO[a.slice(3)], 0);
+const media = (r) => NOTAS.some((n) => num(r[n]) == null) ? null
+  : Math.round(NOTAS.reduce((s, n) => s + num(r[n]) * PESO[n.slice(5)], 0) / 8.5 * 100) / 100;
 let modo = 'aluno';
 let linhas = [];
-let ordem = { c: 'total', asc: false };
+let ordem = { c: 'pond', asc: false };
 
 function mostrar(id) {
   ['tela-login', 'tela-aluno', 'tela-aprovado'].forEach((t) => $('#' + t).classList.toggle('oculto', t !== id));
@@ -91,12 +97,24 @@ async function carregar() {
   const { data } = await sb.from('alunos').select('*').eq('id', session.user.id).maybeSingle();
   if (data) for (const [k, v] of Object.entries(data)) if (form[k] && v != null) form[k].value = v;
   somar();
+  posicao();
+}
+async function posicao() {
+  const { data } = await sb.rpc('minha_posicao');
+  const p = data?.[0];
+  if (!p || !p.total) return ($('#posicao').textContent = '');
+  $('#posicao').textContent = `🏆 Na sua 1ª opção e modalidade: ${p.pos_acertos}º de ${p.total} por acertos ponderados` +
+    (p.pos_nota ? ` · ${p.pos_nota}º pela média ENEM` : '');
 }
 
 // ---------- aluno ----------
 function somar() {
   const f = $('#form-aluno');
   $('#total-ac').textContent = AREAS.reduce((s, a) => s + (parseInt(f[a].value) || 0), 0);
+  const r = Object.fromEntries([...AREAS, ...NOTAS].map((k) => [k, f[k].value]));
+  $('#pond-ac').textContent = pond(r);
+  const m = media(r);
+  $('#media').textContent = m == null ? '–' : m.toFixed(2).replace('.', ',');
 }
 $('#form-aluno').addEventListener('input', somar);
 
@@ -112,11 +130,17 @@ $('#form-aluno').addEventListener('submit', async (ev) => {
       const n = parseInt(v);
       if (isNaN(n) || n < 0 || n > 45) return msg(m, 'Os acertos de cada área vão de 0 a 45.', true);
       reg[k] = n;
+    } else if (NOTAS.includes(k)) {
+      const n = num(v);
+      if (n != null && (isNaN(n) || n < 0 || n > 1000)) return msg(m, 'As notas vão de 0 a 1000.', true);
+      reg[k] = n;
     } else reg[k] = v.trim() || null;
   }
   msg(m, 'Salvando…');
   const { error } = await sb.from('alunos').upsert(reg);
-  error ? msg(m, traduz(error), true) : msg(m, 'Pronto! Seus dados foram salvos ✅');
+  if (error) return msg(m, traduz(error), true);
+  msg(m, 'Pronto! Seus dados foram salvos ✅');
+  posicao();
 });
 
 // ---------- aprovado ----------
@@ -125,7 +149,7 @@ const total = (r) => AREAS.reduce((s, a) => s + (r[a] || 0), 0);
 async function carregarPainel() {
   const { data, error } = await sb.from('alunos').select('*');
   if (error) return alert(traduz(error));
-  linhas = data.map((r) => ({ ...r, total: total(r) }));
+  linhas = data.map((r) => ({ ...r, total: total(r), pond: pond(r), media: media(r) }));
   desenhar();
 }
 
@@ -149,7 +173,7 @@ function desenhar() {
   $('#tabela tbody').innerHTML = l
     .map((r, i) => `<tr><td>${i + 1}</td><td><strong>${esc(r.nome)}</strong><small>${esc(r.instagram)}</small></td>
       <td>${esc(r.modalidade)}</td><td>${esc(r.opcao1)}</td>
-      ${AREAS.map((a) => `<td class="n">${r[a] ?? '–'}</td>`).join('')}<td class="n"><strong>${r.total}</strong></td></tr>`)
+      ${AREAS.map((a) => `<td class="n">${r[a] ?? '–'}</td>`).join('')}<td class="n">${r.total}</td><td class="n"><strong>${r.pond}</strong></td><td class="n">${r.media ?? '–'}</td></tr>`)
     .join('');
   document.querySelectorAll('#tabela th').forEach((th) =>
     th.classList.toggle('ord', th.dataset.c === ordem.c));
@@ -158,7 +182,7 @@ function desenhar() {
 $('#busca').addEventListener('input', desenhar);
 document.querySelectorAll('#tabela th').forEach((th) =>
   th.addEventListener('click', () => {
-    const c = th.dataset.c === 'pos' ? 'total' : th.dataset.c;
+    const c = th.dataset.c === 'pos' ? 'pond' : th.dataset.c;
     ordem = { c, asc: ordem.c === c ? !ordem.asc : false };
     desenhar();
   })
@@ -169,7 +193,9 @@ $('#exportar').addEventListener('click', () => {
     ['nome', 'Nome completo'], ['instagram', 'Instagram'], ['email', 'E-mail'], ['telefone', 'Telefone'],
     ['modalidade', 'Modalidade'], ['opcao1', '1ª opção'], ['opcao2', '2ª opção'],
     ['ac_linguagens', 'Linguagens'], ['ac_humanas', 'Humanas'], ['ac_natureza', 'Natureza'],
-    ['ac_matematica', 'Matemática'], ['total', 'Total'], ['atualizado_em', 'Atualizado em'],
+    ['ac_matematica', 'Matemática'], ['total', 'Total acertos'], ['pond', 'Acertos ponderados'],
+    ['nota_linguagens', 'Nota LIN'], ['nota_humanas', 'Nota HUM'], ['nota_natureza', 'Nota NAT'], ['nota_matematica', 'Nota MAT'],
+    ['nota_redacao', 'Redação'], ['media', 'Média ponderada'], ['atualizado_em', 'Atualizado em'],
   ];
   const cel = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
   const csv = [cols.map((c) => cel(c[1])).join(';'), ...filtradas().map((r) => cols.map((c) => cel(r[c[0]])).join(';'))].join('\r\n');

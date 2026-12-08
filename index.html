@@ -35,7 +35,7 @@
       <span class="selo">✨ calouros 2027</span>
       <h1>Simulado ENEM <em>pra Medicina</em></h1>
       <span class="rabisco">bem-vindos, futuros doutores! 🩺</span>
-      <p>Feito pela turma aprovada para quem está chegando. Lance seus acertos e veja como fica sua nota com os pesos da UFRN.</p>
+      <p>Feito pela turma aprovada para quem está chegando. Lance seus acertos, veja seus pontos com os pesos da UFRN e sua posição na sua modalidade.</p>
     </div>
     <div id="sim-app">
       <!-- ENTRAR / CADASTRAR -->
@@ -71,15 +71,16 @@
           <fieldset><legend>Sua inscrição</legend>
             <label class="largo">Modalidade de concorrência<select name="modalidade" required>
               <option value="">Escolha…</option>
-              <option>Ampla concorrência</option>
-              <option>Escola pública, renda até 1 salário mínimo</option>
-              <option>Escola pública, renda até 1 SM, preto, pardo ou indígena</option>
-              <option>Escola pública, renda até 1 SM, quilombola</option>
-              <option>Escola pública, renda até 1 SM, pessoa com deficiência</option>
-              <option>Escola pública, independente de renda</option>
-              <option>Escola pública, independente de renda, preto, pardo ou indígena</option>
-              <option>Escola pública, independente de renda, quilombola</option>
-              <option>Escola pública, independente de renda, pessoa com deficiência</option>
+              <option value="AC">AC – Ampla concorrência</option>
+              <option value="LB_PPI">LB_PPI – Escola pública, renda até 1 SM, preto, pardo ou indígena</option>
+              <option value="LB_Q">LB_Q – Escola pública, renda até 1 SM, quilombola</option>
+              <option value="LB_PCD">LB_PCD – Escola pública, renda até 1 SM, pessoa com deficiência</option>
+              <option value="LB_EP">LB_EP – Escola pública, renda até 1 SM</option>
+              <option value="LI_PPI">LI_PPI – Escola pública, independente de renda, preto, pardo ou indígena</option>
+              <option value="LI_Q">LI_Q – Escola pública, independente de renda, quilombola</option>
+              <option value="LI_PCD">LI_PCD – Escola pública, independente de renda, pessoa com deficiência</option>
+              <option value="LI_EP">LI_EP – Escola pública, independente de renda</option>
+              <option value="V1">V1 – V1 (vaga adicional do edital)</option>
             </select></label>
             <label>1ª opção de curso<input name="opcao1" list="cursos" required></label>
             <label>2ª opção de curso<input name="opcao2" list="cursos"></label>
@@ -92,8 +93,21 @@
               <label class="ac"><span>🧬</span>Natureza<input name="ac_natureza" type="number" min="0" max="45" inputmode="numeric"></label>
               <label class="ac"><span>➗</span>Matemática<input name="ac_matematica" type="number" min="0" max="45" inputmode="numeric"></label>
             </div>
-            <p class="total">Total: <strong id="total-ac">0</strong> / 180</p>
+            <p class="total">Total: <strong id="total-ac">0</strong> / 180 · Pontos com peso UFRN: <strong id="pond-ac">0</strong> / 315</p>
+            <p class="sub">Pesos UFRN Medicina: Natureza ×3 · Linguagens, Humanas e Redação ×1,5 · Matemática ×1</p>
           </fieldset>
+          <fieldset><legend>Fase 2 · Notas oficiais do ENEM (preencha quando sair o resultado)</legend>
+            <div class="acertos">
+              <label class="ac"><span>📖</span>Linguagens<input name="nota_linguagens" type="number" step="0.1" min="0" max="1000"></label>
+              <label class="ac"><span>🌎</span>Humanas<input name="nota_humanas" type="number" step="0.1" min="0" max="1000"></label>
+              <label class="ac"><span>🧬</span>Natureza<input name="nota_natureza" type="number" step="0.1" min="0" max="1000"></label>
+              <label class="ac"><span>➗</span>Matemática<input name="nota_matematica" type="number" step="0.1" min="0" max="1000"></label>
+              <label class="ac"><span>✍️</span>Redação<input name="nota_redacao" type="number" step="0.1" min="0" max="1000"></label>
+            </div>
+            <p class="total">Média ponderada UFRN: <strong id="media">–</strong></p>
+            <p class="sub">Mínimo exigido: 450 em cada área e 500 na redação.</p>
+          </fieldset>
+          <p class="total" id="posicao"></p>
           <button class="btn" type="submit">Salvar meus dados</button>
           <p class="msg" id="msg-aluno"></p>
         </form>
@@ -106,10 +120,11 @@
           <input id="busca" placeholder="Buscar por nome, curso ou modalidade…">
           <button class="btn" id="exportar">⬇️ Exportar planilha (CSV)</button>
         </div>
+        <p class="sub">Vagas por modalidade — Natal: AC 59 · LB_PPI 19 · LI_PPI 19 · LI_EP 8 · LB_EP 7 · LI_PCD 3 · LB_PCD 3 · LB_Q 1 · V1 1 &nbsp;|&nbsp; Caicó: AC 24 · LB_PPI 8 · LI_PPI 8 · LI_EP 2 · LB_EP 2 · LI_PCD 2 · LB_PCD 2 · LB_Q 1 · V1 1</p>
         <p class="sub"><span id="qtd">0</span> alunos cadastrados · clique no título da coluna para ordenar</p>
         <div class="tabela-wrap"><table id="tabela"><thead><tr>
           <th data-c="pos">#</th><th data-c="nome">Nome</th><th data-c="modalidade">Modalidade</th><th data-c="opcao1">1ª opção</th>
-          <th data-c="ac_linguagens">LIN</th><th data-c="ac_humanas">HUM</th><th data-c="ac_natureza">NAT</th><th data-c="ac_matematica">MAT</th><th data-c="total">Total</th>
+          <th data-c="ac_linguagens">LIN</th><th data-c="ac_humanas">HUM</th><th data-c="ac_natureza">NAT</th><th data-c="ac_matematica">MAT</th><th data-c="total">Total</th><th data-c="pond">Ponderado</th><th data-c="media">Média ENEM</th>
         </tr></thead><tbody></tbody></table></div>
       </div>
     </div>
@@ -142,7 +157,7 @@
     </div>
     <div class="grade">
       <div class="cartao"><h3>🌵 Medicina no Seridó</h3><p>A EMCM forma médicos com foco na realidade do interior potiguar e na atenção primária à saúde.</p></div>
-      <div class="cartao"><h3>🗺️ Multicampi</h3><p>As práticas acontecem em Caicó e em municípios da região, como Currais Novos, aproximando o estudante do SUS desde o início.</p></div>
+      <div class="cartao"><h3>🗺️ Multicampi</h3><p>As práticas acontecem em Caicó, Currais Novos e Santa Cruz, aproximando o estudante do SUS desde o início.</p></div>
       <div class="cartao"><h3>🧠 Metodologias ativas</h3><p>Aprendizagem baseada em problemas, tutorias e contato precoce com a comunidade.</p></div>
       <div class="cartao"><h3>🤝 Comunidade</h3><p>Turmas menores, convivência próxima com professores e uma cidade acolhedora.</p></div>
     </div>
