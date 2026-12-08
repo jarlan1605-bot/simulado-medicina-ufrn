@@ -10,8 +10,8 @@ const AREAS = ['ac_linguagens', 'ac_humanas', 'ac_natureza', 'ac_matematica'];
 const NOTAS = ['nota_linguagens', 'nota_humanas', 'nota_natureza', 'nota_matematica', 'nota_redacao'];
 const PESO = { linguagens: 1.5, humanas: 1.5, natureza: 3, matematica: 1, redacao: 1.5 };
 const num = (v) => (v === '' || v == null ? null : Number(v));
-// média ponderada dos acertos: soma(acertos × peso) ÷ soma dos pesos (1,5 + 1,5 + 3 + 1 = 7)
-const pond = (r) => Math.round(AREAS.reduce((s, a) => s + (num(r[a]) || 0) * PESO[a.slice(3)], 0) / 7 * 100) / 100;
+// média ponderada dos acertos: soma(acertos × peso) ÷ soma dos pesos (7) × 4 áreas → escala de 0 a 180
+const pond = (r) => Math.round(AREAS.reduce((s, a) => s + (num(r[a]) || 0) * PESO[a.slice(3)], 0) / 7 * 4 * 100) / 100;
 const media = (r) => NOTAS.some((n) => num(r[n]) == null) ? null
   : Math.round(NOTAS.reduce((s, n) => s + num(r[n]) * PESO[n.slice(5)], 0) / 8.5 * 100) / 100;
 let modo = 'aluno';
