@@ -10,7 +10,8 @@ const AREAS = ['ac_linguagens', 'ac_humanas', 'ac_natureza', 'ac_matematica'];
 const NOTAS = ['nota_linguagens', 'nota_humanas', 'nota_natureza', 'nota_matematica', 'nota_redacao'];
 const PESO = { linguagens: 1.5, humanas: 1.5, natureza: 3, matematica: 1, redacao: 1.5 };
 const num = (v) => (v === '' || v == null ? null : Number(v));
-const pond = (r) => AREAS.reduce((s, a) => s + (num(r[a]) || 0) * PESO[a.slice(3)], 0);
+// média ponderada dos acertos: soma(acertos × peso) ÷ soma dos pesos (1,5 + 1,5 + 3 + 1 = 7)
+const pond = (r) => Math.round(AREAS.reduce((s, a) => s + (num(r[a]) || 0) * PESO[a.slice(3)], 0) / 7 * 100) / 100;
 const media = (r) => NOTAS.some((n) => num(r[n]) == null) ? null
   : Math.round(NOTAS.reduce((s, n) => s + num(r[n]) * PESO[n.slice(5)], 0) / 8.5 * 100) / 100;
 let modo = 'aluno';
@@ -104,7 +105,7 @@ function somar() {
   const f = $('#form-aluno');
   $('#total-ac').textContent = AREAS.reduce((s, a) => s + (parseInt(f[a].value) || 0), 0);
   const r = Object.fromEntries([...AREAS, ...NOTAS].map((k) => [k, f[k].value]));
-  $('#pond-ac').textContent = pond(r);
+  $('#pond-ac').textContent = pond(r).toFixed(2).replace('.', ',');
   const m = media(r);
   $('#media').textContent = m == null ? '–' : m.toFixed(2).replace('.', ',');
 }
@@ -197,9 +198,9 @@ function baixar(cols, nome) {
   a.click();
 }
 const NOTAS_COLS = [['ac_linguagens', 'Linguagens'], ['ac_humanas', 'Humanas'], ['ac_natureza', 'Natureza'],
-  ['ac_matematica', 'Matemática'], ['total', 'Total acertos'], ['pond', 'Acertos ponderados'],
+  ['ac_matematica', 'Matemática'], ['total', 'Total acertos'], ['pond', 'Média ponderada dos acertos'],
   ['nota_linguagens', 'Nota LIN'], ['nota_humanas', 'Nota HUM'], ['nota_natureza', 'Nota NAT'], ['nota_matematica', 'Nota MAT'],
-  ['nota_redacao', 'Redação'], ['media', 'Média ponderada']];
+  ['nota_redacao', 'Redação'], ['media', 'Média ponderada ENEM']];
 $('#exportar').addEventListener('click', () => baixar([['pos', 'Posição'],
   ['nome', 'Nome completo'], ['pseudonimo', 'Pseudônimo'], ['instagram', 'Instagram'], ['email', 'E-mail'], ['telefone', 'Telefone'],
   ['modalidade', 'Modalidade'], ['opcao1', '1ª opção'], ['opcao2', '2ª opção'], ...NOTAS_COLS, ['atualizado_em', 'Atualizado em']],
