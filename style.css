@@ -11,7 +11,7 @@ body{font-family:Poppins,system-ui,sans-serif;color:var(--texto);background:#f4f
 .marca{display:flex;align-items:center;gap:.7rem}
 .marca strong{display:block;font-weight:800;background:linear-gradient(90deg,var(--azul),var(--azul2),var(--rosa));-webkit-background-clip:text;background-clip:text;color:transparent}
 .marca span{font-size:.75rem;color:var(--cinza)}
-.logo{height:42px;width:auto;background:#fff;border-radius:10px;padding:4px 6px}
+.logo{height:48px;width:auto;background:#fff;border-radius:12px;padding:6px 8px;image-rendering:auto}
 .abas{display:flex;gap:.4rem;flex-wrap:wrap}
 .aba{border:0;background:transparent;color:var(--texto);padding:.55rem 1rem;border-radius:999px;font:inherit;font-weight:600;cursor:pointer;transition:.25s}
 .aba:hover{background:rgba(11,58,130,.08)}
