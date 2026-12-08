@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulado Medicina UFRN — Recepção dos Calouros</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<header class="topo">
+  <div class="marca">
+    <img src="logo-ufrn.png" alt="UFRN - Universidade Federal do Rio Grande do Norte" class="logo">
+    <div>
+      <strong>Medicina UFRN</strong>
+      <span>Simulado ENEM · Recepção dos Aprovados</span>
+    </div>
+  </div>
+  <nav class="abas" role="tablist">
+    <button class="aba ativa" data-aba="simulacao">🩺 Simulação</button>
+    <button class="aba" data-aba="natal">🏛️ UFRN Natal</button>
+    <button class="aba" data-aba="caico">⚕️ EMCM · Caicó</button>
+  </nav>
+</header>
+
+<main>
+  <!-- SIMULAÇÃO -->
+  <section id="simulacao" class="painel ativo">
+    <div class="hero">
+      <div class="ecg" aria-hidden="true">
+        <svg viewBox="0 0 600 80" preserveAspectRatio="none"><polyline points="0,40 150,40 170,40 185,10 200,70 215,25 230,40 380,40 400,40 415,10 430,70 445,25 460,40 600,40"/></svg>
+      </div>
+      <span class="selo">✨ calouros 2027</span>
+      <h1>Simulado ENEM <em>pra Medicina</em></h1>
+      <span class="rabisco">bem-vindos, futuros doutores! 🩺</span>
+      <p>Feito pela turma aprovada para quem está chegando. Lance seus acertos e veja como fica sua nota com os pesos da UFRN.</p>
+    </div>
+    <div class="cartao em-breve">
+      <h2>Simulador de nota</h2>
+      <p>Em construção. Aqui você vai poder:</p>
+      <ul>
+        <li>Lançar seus acertos em cada área (Linguagens, Humanas, Natureza, Matemática e Redação);</li>
+        <li>Calcular a nota ponderada com os <strong>pesos da UFRN para Medicina</strong>;</li>
+        <li>Ver o ranking da turma, ordenado do maior para o menor desempenho.</li>
+      </ul>
+      <div class="areas">
+        <div class="area"><span>📖</span>Linguagens</div>
+        <div class="area"><span>🌎</span>Humanas</div>
+        <div class="area"><span>🧬</span>Natureza</div>
+        <div class="area"><span>➗</span>Matemática</div>
+        <div class="area"><span>✍️</span>Redação</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NATAL -->
+  <section id="natal" class="painel">
+    <div class="hero hero-natal">
+      <span class="selo">📍 Natal · RN</span>
+      <h1>UFRN <em>Campus Natal</em></h1>
+      <span class="rabisco">sol, mar e jaleco ☀️</span>
+      <p>Campus Central, Lagoa Nova — onde fica o curso de Medicina do Centro de Ciências da Saúde (CCS).</p>
+    </div>
+    <div class="grade">
+      <div class="cartao"><h3>📍 Onde fica</h3><p>O Campus Central fica no bairro de Lagoa Nova, em Natal. As aulas da Medicina acontecem principalmente no CCS e nos hospitais universitários.</p></div>
+      <div class="cartao"><h3>🏥 Hospitais</h3><p>Hospital Universitário Onofre Lopes (HUOL), Maternidade Escola Januário Cicco (MEJC) e Hospital de Pediatria (HOSPED).</p></div>
+      <div class="cartao"><h3>📚 Vida acadêmica</h3><p>Biblioteca Central Zila Mamede, Restaurante Universitário, ligas acadêmicas, monitorias e projetos de pesquisa e extensão.</p></div>
+      <div class="cartao"><h3>🎉 Vida estudantil</h3><p>Centro Acadêmico, atléticas, a calourada e muita gente disposta a ajudar quem está chegando.</p></div>
+    </div>
+    <div class="galeria"><div class="foto">Foto do campus em breve</div><div class="foto">Foto do CCS em breve</div><div class="foto">Foto do HUOL em breve</div></div>
+  </section>
+
+  <!-- CAICÓ -->
+  <section id="caico" class="painel">
+    <div class="hero hero-caico com-foto" style="--foto:url(fotos/emcm-fachada.jpg)">
+      <span class="selo">📍 Caicó · Seridó</span>
+      <h1>EMCM <em>Caicó</em></h1>
+      <span class="rabisco">medicina com raiz 🌵</span>
+      <p>Escola Multicampi de Ciências Médicas do Rio Grande do Norte — a Medicina da UFRN no interior, com sede em Caicó, no Seridó.</p>
+    </div>
+    <div class="grade">
+      <div class="cartao"><h3>🌵 Medicina no Seridó</h3><p>A EMCM forma médicos com foco na realidade do interior potiguar e na atenção primária à saúde.</p></div>
+      <div class="cartao"><h3>🗺️ Multicampi</h3><p>As práticas acontecem em Caicó e em municípios da região, como Currais Novos, aproximando o estudante do SUS desde o início.</p></div>
+      <div class="cartao"><h3>🧠 Metodologias ativas</h3><p>Aprendizagem baseada em problemas, tutorias e contato precoce com a comunidade.</p></div>
+      <div class="cartao"><h3>🤝 Comunidade</h3><p>Turmas menores, convivência próxima com professores e uma cidade acolhedora.</p></div>
+    </div>
+    <h2 class="titulo-feed">📸 Por dentro da EMCM</h2>
+    <div class="feed"><figure class="post"><img src="fotos/emcm-fachada.jpg" alt="Fim de tarde na EMCM 🌅" loading="lazy"><figcaption>Fim de tarde na EMCM 🌅</figcaption></figure><figure class="post"><img src="fotos/emcm-predio.jpg" alt="A fachada que a gente sonhou ✨" loading="lazy"><figcaption>A fachada que a gente sonhou ✨</figcaption></figure><figure class="post"><img src="fotos/emcm-hall.jpg" alt="O hall com o mural do Seridó 🎨" loading="lazy"><figcaption>O hall com o mural do Seridó 🎨</figcaption></figure><figure class="post"><img src="fotos/emcm-patio.jpg" alt="Pátio interno e armários 🌿" loading="lazy"><figcaption>Pátio interno e armários 🌿</figcaption></figure><figure class="post"><img src="fotos/emcm-auditorio.jpg" alt="Auditório 🎤" loading="lazy"><figcaption>Auditório 🎤</figcaption></figure><figure class="post"><img src="fotos/emcm-sala.jpg" alt="Sala de aula 📚" loading="lazy"><figcaption>Sala de aula 📚</figcaption></figure><figure class="post"><img src="fotos/emcm-laboratorio.jpg" alt="Laboratório de informática 💻" loading="lazy"><figcaption>Laboratório de informática 💻</figcaption></figure><figure class="post"><img src="fotos/emcm-tutoria.jpg" alt="Sala de tutoria 🧠" loading="lazy"><figcaption>Sala de tutoria 🧠</figcaption></figure></div>
+  </section>
+</main>
+
+<footer><div class="tag">#MedUFRN #CalouroDeMed #SimuladoUFRN</div>Feito com 💙 pelos aprovados em Medicina UFRN · 2026</footer>
+
+<script>
+  const abas = document.querySelectorAll('.aba');
+  function abrir(id) {
+    abas.forEach(b => b.classList.toggle('ativa', b.dataset.aba === id));
+    document.querySelectorAll('.painel').forEach(p => p.classList.toggle('ativo', p.id === id));
+    history.replaceState(null, '', '#' + id);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  abas.forEach(b => b.addEventListener('click', () => abrir(b.dataset.aba)));
+  const h = location.hash.slice(1);
+  if (['simulacao', 'natal', 'caico'].includes(h)) abrir(h);
+</script>
+</body>
+</html>
