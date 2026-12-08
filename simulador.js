@@ -97,14 +97,6 @@ async function carregar() {
   const { data } = await sb.from('alunos').select('*').eq('id', session.user.id).maybeSingle();
   if (data) for (const [k, v] of Object.entries(data)) if (form[k] && v != null) form[k].value = v;
   somar();
-  posicao();
-}
-async function posicao() {
-  const { data } = await sb.rpc('minha_posicao');
-  const p = data?.[0];
-  if (!p || !p.total) return ($('#posicao').textContent = '');
-  $('#posicao').textContent = `🏆 Na sua 1ª opção e modalidade: ${p.pos_acertos}º de ${p.total} por acertos ponderados` +
-    (p.pos_nota ? ` · ${p.pos_nota}º pela média ENEM` : '');
 }
 
 // ---------- aluno ----------
@@ -140,7 +132,6 @@ $('#form-aluno').addEventListener('submit', async (ev) => {
   const { error } = await sb.from('alunos').upsert(reg);
   if (error) return msg(m, traduz(error), true);
   msg(m, 'Pronto! Seus dados foram salvos ✅');
-  posicao();
 });
 
 // ---------- aprovado ----------
