@@ -37,20 +37,80 @@
       <span class="rabisco">bem-vindos, futuros doutores! 🩺</span>
       <p>Feito pela turma aprovada para quem está chegando. Lance seus acertos e veja como fica sua nota com os pesos da UFRN.</p>
     </div>
-    <div class="cartao em-breve">
-      <h2>Simulador de nota</h2>
-      <p>Em construção. Aqui você vai poder:</p>
-      <ul>
-        <li>Lançar seus acertos em cada área (Linguagens, Humanas, Natureza, Matemática e Redação);</li>
-        <li>Calcular a nota ponderada com os <strong>pesos da UFRN para Medicina</strong>;</li>
-        <li>Ver o ranking da turma, ordenado do maior para o menor desempenho.</li>
-      </ul>
-      <div class="areas">
-        <div class="area"><span>📖</span>Linguagens</div>
-        <div class="area"><span>🌎</span>Humanas</div>
-        <div class="area"><span>🧬</span>Natureza</div>
-        <div class="area"><span>➗</span>Matemática</div>
-        <div class="area"><span>✍️</span>Redação</div>
+    <div id="sim-app">
+      <!-- ENTRAR / CADASTRAR -->
+      <div class="cartao" id="tela-login">
+        <div class="seg">
+          <button class="seg-b ativo" data-modo="aluno">🎓 Sou aluno</button>
+          <button class="seg-b" data-modo="aprovado">🩺 Sou aprovado</button>
+        </div>
+        <h2 id="login-titulo">Entre para salvar seus acertos</h2>
+        <p class="sub" id="login-sub">Crie uma conta com e-mail e senha. Seus dados ficam guardados e você pode voltar quando quiser.</p>
+        <form id="form-login" class="form">
+          <label>E-mail<input type="email" name="email" required autocomplete="email"></label>
+          <label>Senha<input type="password" name="senha" required minlength="6" autocomplete="current-password"></label>
+          <label class="so-aprovado oculto">Código dos aprovados<input name="codigo" autocomplete="off" placeholder="Peça para a organização"></label>
+          <div class="botoes">
+            <button type="submit" class="btn" data-acao="entrar">Entrar</button>
+            <button type="submit" class="btn btn-sec" data-acao="cadastrar">Criar conta</button>
+          </div>
+          <p class="msg" id="msg-login"></p>
+        </form>
+      </div>
+
+      <!-- ALUNO -->
+      <div class="cartao oculto" id="tela-aluno">
+        <div class="topo-cartao"><h2>Seus dados 📝</h2><button class="link" data-sair>Sair</button></div>
+        <form id="form-aluno" class="form">
+          <fieldset><legend>Quem é você</legend>
+            <label class="largo">Nome completo<input name="nome" required></label>
+            <label>Instagram<input name="instagram" placeholder="@seuuser"></label>
+            <label>Telefone (WhatsApp)<input name="telefone" type="tel" placeholder="(84) 9 9999-9999"></label>
+            <label class="largo">E-mail<input name="email" type="email" required></label>
+          </fieldset>
+          <fieldset><legend>Sua inscrição</legend>
+            <label class="largo">Modalidade de concorrência<select name="modalidade" required>
+              <option value="">Escolha…</option>
+              <option>Ampla concorrência</option>
+              <option>Escola pública, renda até 1 salário mínimo</option>
+              <option>Escola pública, renda até 1 SM, preto, pardo ou indígena</option>
+              <option>Escola pública, renda até 1 SM, quilombola</option>
+              <option>Escola pública, renda até 1 SM, pessoa com deficiência</option>
+              <option>Escola pública, independente de renda</option>
+              <option>Escola pública, independente de renda, preto, pardo ou indígena</option>
+              <option>Escola pública, independente de renda, quilombola</option>
+              <option>Escola pública, independente de renda, pessoa com deficiência</option>
+            </select></label>
+            <label>1ª opção de curso<input name="opcao1" list="cursos" required></label>
+            <label>2ª opção de curso<input name="opcao2" list="cursos"></label>
+            <datalist id="cursos"><option>Medicina - UFRN Natal</option><option>Medicina - EMCM Caicó</option></datalist>
+          </fieldset>
+          <fieldset><legend>Seus acertos no simulado</legend>
+            <div class="acertos">
+              <label class="ac"><span>📖</span>Linguagens<input name="ac_linguagens" type="number" min="0" max="45" inputmode="numeric"></label>
+              <label class="ac"><span>🌎</span>Humanas<input name="ac_humanas" type="number" min="0" max="45" inputmode="numeric"></label>
+              <label class="ac"><span>🧬</span>Natureza<input name="ac_natureza" type="number" min="0" max="45" inputmode="numeric"></label>
+              <label class="ac"><span>➗</span>Matemática<input name="ac_matematica" type="number" min="0" max="45" inputmode="numeric"></label>
+            </div>
+            <p class="total">Total: <strong id="total-ac">0</strong> / 180</p>
+          </fieldset>
+          <button class="btn" type="submit">Salvar meus dados</button>
+          <p class="msg" id="msg-aluno"></p>
+        </form>
+      </div>
+
+      <!-- APROVADO -->
+      <div class="cartao oculto" id="tela-aprovado">
+        <div class="topo-cartao"><h2>Painel dos aprovados 🩺</h2><button class="link" data-sair>Sair</button></div>
+        <div class="barra">
+          <input id="busca" placeholder="Buscar por nome, curso ou modalidade…">
+          <button class="btn" id="exportar">⬇️ Exportar planilha (CSV)</button>
+        </div>
+        <p class="sub"><span id="qtd">0</span> alunos cadastrados · clique no título da coluna para ordenar</p>
+        <div class="tabela-wrap"><table id="tabela"><thead><tr>
+          <th data-c="pos">#</th><th data-c="nome">Nome</th><th data-c="modalidade">Modalidade</th><th data-c="opcao1">1ª opção</th>
+          <th data-c="ac_linguagens">LIN</th><th data-c="ac_humanas">HUM</th><th data-c="ac_natureza">NAT</th><th data-c="ac_matematica">MAT</th><th data-c="total">Total</th>
+        </tr></thead><tbody></tbody></table></div>
       </div>
     </div>
   </section>
@@ -105,5 +165,6 @@
   const h = location.hash.slice(1);
   if (['simulacao', 'natal', 'caico'].includes(h)) abrir(h);
 </script>
+<script type="module" src="simulador.js"></script>
 </body>
 </html>
