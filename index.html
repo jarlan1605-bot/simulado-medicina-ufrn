@@ -64,6 +64,7 @@
         <form id="form-aluno" class="form">
           <fieldset><legend>Quem é você</legend>
             <label class="largo">Nome completo<input name="nome" required></label>
+            <label class="largo">Pseudônimo (aparece no ranking do Instagram)<input name="pseudonimo" maxlength="40" placeholder="Ex.: FuturoDoutor27"></label>
             <label>Instagram<input name="instagram" placeholder="@seuuser"></label>
             <label>Telefone (WhatsApp)<input name="telefone" type="tel" placeholder="(84) 9 9999-9999"></label>
             <label class="largo">E-mail<input name="email" type="email" required></label>
@@ -118,12 +119,13 @@
         <div class="topo-cartao"><h2>Painel dos aprovados 🩺</h2><button class="link" data-sair>Sair</button></div>
         <div class="barra">
           <input id="busca" placeholder="Buscar por nome, curso ou modalidade…">
-          <button class="btn" id="exportar">⬇️ Exportar planilha (CSV)</button>
+          <button class="btn" id="exportar-pseudo">📸 Planilha só com pseudônimos</button>
+          <button class="btn btn-sec" id="exportar">⬇️ Planilha completa (nomes e dados)</button>
         </div>
         <p class="sub">Vagas por modalidade — Natal: AC 59 · LB_PPI 19 · LI_PPI 19 · LI_EP 8 · LB_EP 7 · LI_PCD 3 · LB_PCD 3 · LB_Q 1 · V1 1 &nbsp;|&nbsp; Caicó: AC 24 · LB_PPI 8 · LI_PPI 8 · LI_EP 2 · LB_EP 2 · LI_PCD 2 · LB_PCD 2 · LB_Q 1 · V1 1</p>
         <p class="sub"><span id="qtd">0</span> alunos cadastrados · clique no título da coluna para ordenar</p>
         <div class="tabela-wrap"><table id="tabela"><thead><tr>
-          <th data-c="pos">#</th><th data-c="nome">Nome</th><th data-c="modalidade">Modalidade</th><th data-c="opcao1">1ª opção</th>
+          <th data-c="pos">#</th><th data-c="nome">Nome</th><th data-c="pseudonimo">Pseudônimo</th><th data-c="modalidade">Modalidade</th><th data-c="opcao1">1ª opção</th>
           <th data-c="ac_linguagens">LIN</th><th data-c="ac_humanas">HUM</th><th data-c="ac_natureza">NAT</th><th data-c="ac_matematica">MAT</th><th data-c="total">Total</th><th data-c="pond">Ponderado</th><th data-c="media">Média ENEM</th>
         </tr></thead><tbody></tbody></table></div>
       </div>

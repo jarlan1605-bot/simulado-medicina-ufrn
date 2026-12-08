@@ -155,7 +155,7 @@ async function carregarPainel() {
 
 function filtradas() {
   const q = $('#busca').value.toLowerCase();
-  const l = linhas.filter((r) => !q || [r.nome, r.opcao1, r.opcao2, r.modalidade, r.instagram].join(' ').toLowerCase().includes(q));
+  const l = linhas.filter((r) => !q || [r.nome, r.pseudonimo, r.opcao1, r.opcao2, r.modalidade, r.instagram].join(' ').toLowerCase().includes(q));
   const { c, asc } = ordem;
   l.sort((a, b) => {
     const x = a[c] ?? '', y = b[c] ?? '';
@@ -171,7 +171,7 @@ function desenhar() {
   const l = filtradas();
   $('#qtd').textContent = linhas.length;
   $('#tabela tbody').innerHTML = l
-    .map((r, i) => `<tr><td>${i + 1}</td><td><strong>${esc(r.nome)}</strong><small>${esc(r.instagram)}</small></td>
+    .map((r, i) => `<tr><td>${i + 1}</td><td><strong>${esc(r.nome)}</strong><small>${esc(r.instagram)}</small></td><td>${esc(r.pseudonimo)}</td>
       <td>${esc(r.modalidade)}</td><td>${esc(r.opcao1)}</td>
       ${AREAS.map((a) => `<td class="n">${r[a] ?? '–'}</td>`).join('')}<td class="n">${r.total}</td><td class="n"><strong>${r.pond}</strong></td><td class="n">${r.media ?? '–'}</td></tr>`)
     .join('');
@@ -188,21 +188,29 @@ document.querySelectorAll('#tabela th').forEach((th) =>
   })
 );
 
-$('#exportar').addEventListener('click', () => {
-  const cols = [
-    ['nome', 'Nome completo'], ['instagram', 'Instagram'], ['email', 'E-mail'], ['telefone', 'Telefone'],
-    ['modalidade', 'Modalidade'], ['opcao1', '1ª opção'], ['opcao2', '2ª opção'],
-    ['ac_linguagens', 'Linguagens'], ['ac_humanas', 'Humanas'], ['ac_natureza', 'Natureza'],
-    ['ac_matematica', 'Matemática'], ['total', 'Total acertos'], ['pond', 'Acertos ponderados'],
-    ['nota_linguagens', 'Nota LIN'], ['nota_humanas', 'Nota HUM'], ['nota_natureza', 'Nota NAT'], ['nota_matematica', 'Nota MAT'],
-    ['nota_redacao', 'Redação'], ['media', 'Média ponderada'], ['atualizado_em', 'Atualizado em'],
-  ];
-  const cel = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
-  const csv = [cols.map((c) => cel(c[1])).join(';'), ...filtradas().map((r) => cols.map((c) => cel(r[c[0]])).join(';'))].join('\r\n');
+const cel = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+function baixar(cols, nome) {
+  const csv = [cols.map((c) => cel(c[1])).join(';'),
+    ...filtradas().map((r, i) => cols.map((c) => cel(c[0] === 'pos' ? i + 1 : r[c[0]])).join(';'))].join('\r\n');
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' }));
-  a.download = `simulado-medicina-ufrn-${new Date().toISOString().slice(0, 10)}.csv`;
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = `${nome}-${new Date().toISOString().slice(0, 10)}.csv`;
   a.click();
+}
+const NOTAS_COLS = [['ac_linguagens', 'Linguagens'], ['ac_humanas', 'Humanas'], ['ac_natureza', 'Natureza'],
+  ['ac_matematica', 'Matemática'], ['total', 'Total acertos'], ['pond', 'Acertos ponderados'],
+  ['nota_linguagens', 'Nota LIN'], ['nota_humanas', 'Nota HUM'], ['nota_natureza', 'Nota NAT'], ['nota_matematica', 'Nota MAT'],
+  ['nota_redacao', 'Redação'], ['media', 'Média ponderada']];
+$('#exportar').addEventListener('click', () => baixar([['pos', 'Posição'],
+  ['nome', 'Nome completo'], ['pseudonimo', 'Pseudônimo'], ['instagram', 'Instagram'], ['email', 'E-mail'], ['telefone', 'Telefone'],
+  ['modalidade', 'Modalidade'], ['opcao1', '1ª opção'], ['opcao2', '2ª opção'], ...NOTAS_COLS, ['atualizado_em', 'Atualizado em']],
+  'simulado-completo'));
+$('#exportar-pseudo').addEventListener('click', () => {
+  const sem = linhas.filter((r) => !r.pseudonimo).length;
+  if (sem && !confirm(`${sem} aluno(s) não colocaram pseudônimo e vão aparecer como "Anônimo". Continuar?`)) return;
+  linhas.forEach((r) => (r._pseudo = r.pseudonimo || 'Anônimo'));
+  baixar([['pos', 'Posição'], ['_pseudo', 'Pseudônimo'], ['modalidade', 'Modalidade'], ['opcao1', '1ª opção'], ...NOTAS_COLS],
+    'simulado-pseudonimos');
 });
 
 carregar();
