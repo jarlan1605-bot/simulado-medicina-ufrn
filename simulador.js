@@ -162,6 +162,13 @@ function filtradas() {
     const r = typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y), 'pt');
     return asc ? r : -r;
   });
+  if ($('#ranking').value === 'modalidade') {
+    const ORD = ['AC', 'LB_PPI', 'LB_Q', 'LB_PCD', 'LB_EP', 'LI_PPI', 'LI_Q', 'LI_PCD', 'LI_EP', 'V1'];
+    const g = (r) => { const i = ORD.indexOf(r.modalidade); return i < 0 ? 99 : i; };
+    l.sort((a, b) => g(a) - g(b)); // sort estável: mantém a ordem da nota dentro de cada modalidade
+    const cont = {};
+    l.forEach((r) => (r._pos = cont[r.modalidade] = (cont[r.modalidade] || 0) + 1));
+  } else l.forEach((r, i) => (r._pos = i + 1));
   return l;
 }
 
@@ -171,7 +178,7 @@ function desenhar() {
   const l = filtradas();
   $('#qtd').textContent = linhas.length;
   $('#tabela tbody').innerHTML = l
-    .map((r, i) => `<tr><td>${i + 1}</td><td><strong>${esc(r.nome)}</strong><small>${esc(r.instagram)}</small></td><td>${esc(r.pseudonimo)}</td>
+    .map((r) => `<tr><td>${r._pos}</td><td><strong>${esc(r.nome)}</strong><small>${esc(r.instagram)}</small></td><td>${esc(r.pseudonimo)}</td>
       <td>${esc(r.modalidade)}</td><td>${esc(r.opcao1)}</td>
       ${AREAS.map((a) => `<td class="n">${r[a] ?? '–'}</td>`).join('')}<td class="n">${r.total}</td><td class="n"><strong>${r.pond}</strong></td><td class="n">${r.media ?? '–'}</td></tr>`)
     .join('');
@@ -180,6 +187,7 @@ function desenhar() {
 }
 
 $('#busca').addEventListener('input', desenhar);
+$('#ranking').addEventListener('change', desenhar);
 document.querySelectorAll('#tabela th').forEach((th) =>
   th.addEventListener('click', () => {
     const c = th.dataset.c === 'pos' ? 'pond' : th.dataset.c;
@@ -191,10 +199,10 @@ document.querySelectorAll('#tabela th').forEach((th) =>
 const cel = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
 function baixar(cols, nome) {
   const csv = [cols.map((c) => cel(c[1])).join(';'),
-    ...filtradas().map((r, i) => cols.map((c) => cel(c[0] === 'pos' ? i + 1 : r[c[0]])).join(';'))].join('\r\n');
+    ...filtradas().map((r, i) => cols.map((c) => cel(c[0] === 'pos' ? r._pos : r[c[0]])).join(';'))].join('\r\n');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' }));
-  a.download = `${nome}-${new Date().toISOString().slice(0, 10)}.csv`;
+  a.download = `${nome}-${$('#ranking').value === 'modalidade' ? 'por-modalidade' : 'geral'}-${new Date().toISOString().slice(0, 10)}.csv`;
   a.click();
 }
 const NOTAS_COLS = [['ac_linguagens', 'Linguagens'], ['ac_humanas', 'Humanas'], ['ac_natureza', 'Natureza'],

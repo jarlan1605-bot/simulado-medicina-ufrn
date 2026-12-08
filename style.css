@@ -111,3 +111,5 @@ footer{text-align:center;padding:2.5rem 1rem;color:var(--cinza);font-size:.9rem}
 #tabela td small{display:block;color:var(--cinza)}
 #tabela td.n{text-align:center}
 #tabela tbody tr:hover{background:#f7faff}
+
+#ranking{padding:.7rem 1rem;border-radius:14px;border:1px solid #d6def0;font:inherit;background:#fff}
